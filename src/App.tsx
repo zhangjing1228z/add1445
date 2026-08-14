@@ -3,8 +3,6 @@ import {
   CATEGORIES,
   PRODUCT_MAP,
   PRODUCTS,
-  ROAST_SCHEDULE,
-  ROASTERY_IMAGE,
   ROAST_DOT,
   type Product,
   type RoastLabel,
@@ -13,7 +11,6 @@ import { useCart } from "./hooks/useCart";
 import type { CartLine } from "./components/CartDrawer";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
-import Ticker from "./components/Ticker";
 import ProductCard from "./components/ProductCard";
 import ProductModal from "./components/ProductModal";
 import CartDrawer from "./components/CartDrawer";
@@ -25,11 +22,7 @@ import {
   CheckIcon,
   ChevronDownIcon,
   CloseIcon,
-  FlameIcon,
-  LeafIcon,
   SearchIcon,
-  TruckIcon,
-  ClockIcon,
 } from "./components/icons";
 
 interface Toast {
@@ -44,26 +37,20 @@ type SortKey = "featured" | "priceAsc" | "priceDesc" | "score";
 const scrollTo = (id: string) =>
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
 
-/** 环境背景：暖色光晕 + 漂浮咖啡豆 */
+/** 环境背景：暖色光晕 + 一枚漂浮咖啡豆 */
 function Ambient() {
   return (
     <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
       <div className="absolute inset-0 bg-roast-950" />
       <div
-        className="absolute -top-40 left-[-10%] h-[560px] w-[720px] rounded-full opacity-100"
-        style={{ background: "radial-gradient(closest-side, rgba(209,143,56,0.16), transparent 70%)" }}
+        className="absolute -top-40 left-[-10%] h-[560px] w-[720px] rounded-full"
+        style={{ background: "radial-gradient(closest-side, rgba(209,143,56,0.14), transparent 70%)" }}
       />
       <div
-        className="absolute right-[-12%] top-[30%] h-[520px] w-[620px] rounded-full"
-        style={{ background: "radial-gradient(closest-side, rgba(187,90,46,0.1), transparent 70%)" }}
+        className="absolute bottom-[-15%] right-[-10%] h-[480px] w-[620px] rounded-full"
+        style={{ background: "radial-gradient(closest-side, rgba(187,90,46,0.09), transparent 70%)" }}
       />
-      <div
-        className="absolute bottom-[-15%] left-[25%] h-[480px] w-[680px] rounded-full"
-        style={{ background: "radial-gradient(closest-side, rgba(123,141,87,0.08), transparent 70%)" }}
-      />
-      <BeanIcon className="animate-drift absolute left-[6%] top-[22%] h-24 w-24 text-caramel-500/[0.07]" />
-      <BeanIcon className="animate-drift-slow absolute right-[8%] top-[12%] h-16 w-16 text-cream-100/[0.06]" />
-      <BeanIcon className="animate-drift absolute bottom-[18%] right-[22%] h-32 w-32 text-caramel-500/[0.05]" />
+      <BeanIcon className="animate-drift absolute right-[7%] top-[16%] h-28 w-28 text-caramel-500/[0.06]" />
     </div>
   );
 }
@@ -178,14 +165,11 @@ export default function App() {
             onOpenDetail={setDetail}
             onQuickAdd={(p) => addToCart(p, 1)}
             onBrowse={() => scrollTo("shop")}
-            onRoastery={() => scrollTo("roastery")}
           />
 
-          <Ticker />
-
           {/* ============ 豆单 ============ */}
-          <section id="shop" className="scroll-mt-20">
-            <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+          <section id="shop" className="scroll-mt-20 border-t border-cream-100/8">
+            <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-16">
               <Reveal>
                 <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
                   <div>
@@ -239,7 +223,7 @@ export default function App() {
                         }`}
                       >
                         {c !== "全部" && (
-                          <span className={`h-1.5 w-1.5 rounded-full ${ROAST_DOT[c as RoastLabel]}`} />
+                          <span className={`h-1.5 w-1.5 rounded-full ${ROAST_DOT[c]}`} />
                         )}
                         {c}
                         <span
@@ -299,117 +283,9 @@ export default function App() {
               )}
             </div>
           </section>
-
-          {/* ============ 烘焙所 ============ */}
-          <section id="roastery" className="scroll-mt-20 border-t border-cream-100/8 bg-roast-900/40">
-            <div className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:py-24">
-              <Reveal>
-                <figure className="group relative overflow-hidden rounded-xl border border-cream-100/10">
-                  <img
-                    src={ROASTERY_IMAGE}
-                    alt="拾焙烘焙所内景：铜制烘焙机与暖光"
-                    className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-roast-950/80 via-transparent to-transparent" />
-                  <figcaption className="absolute bottom-4 left-4 flex items-center gap-2 rounded-md border border-cream-100/15 bg-roast-950/70 px-3 py-2 backdrop-blur-sm">
-                    <span className="ember text-rust-400">
-                      <FlameIcon className="h-4 w-4" />
-                    </span>
-                    <span className="font-mono text-[10px] tracking-[0.22em] text-cream-200">
-                      THE ROASTERY · 杭州转塘
-                    </span>
-                  </figcaption>
-                </figure>
-              </Reveal>
-
-              <div>
-                <Reveal>
-                  <p className="font-mono text-[11px] tracking-[0.3em] text-caramel-400">
-                    ABOUT · 关于我们
-                  </p>
-                  <h2 className="mt-3 font-display text-4xl font-black leading-tight text-cream-100 sm:text-[2.8rem]">
-                    小批量，
-                    <em className="italic text-caramel-400">慢烘焙</em>。
-                  </h2>
-                  <p className="mt-5 text-[14px] leading-7 text-cream-300/90">
-                    拾焙成立于 2019 年，主理人老周在云南保山做了三年生豆采购，最终把烘焙机搬回了杭州。我们坚持每炉不超过 12
-                    公斤，逐炉记录烘焙曲线，杯测合格才上架——不合格的批次，都成了店里的免费品饮。
-                  </p>
-                </Reveal>
-
-                {/* 周三烘焙日程 */}
-                <Reveal delay={100}>
-                  <div className="mt-7">
-                    <p className="flex items-center gap-2 font-mono text-[10px] tracking-[0.25em] text-caramel-400">
-                      <ClockIcon className="h-3.5 w-3.5" />
-                      每周三 · 烘焙日程
-                    </p>
-                    <ul className="mt-3 divide-y divide-cream-100/8 rounded-lg border border-cream-100/10 bg-roast-800/50">
-                      {ROAST_SCHEDULE.map((s) => (
-                        <li
-                          key={s.time}
-                          className="group flex items-center gap-4 px-4 py-2.5 transition-colors hover:bg-roast-750/60"
-                        >
-                          <span className="w-12 shrink-0 font-mono text-[13px] font-semibold text-caramel-300">
-                            {s.time}
-                          </span>
-                          <span className="flex-1 text-[13px] text-cream-200">{s.batch}</span>
-                          <span className="hidden text-[11px] text-cream-500 sm:block">{s.note}</span>
-                          <span className="flex items-center gap-1.5 rounded-md border border-cream-100/12 px-2 py-0.5">
-                            <span className={`h-1.5 w-1.5 rounded-full ${ROAST_DOT[s.roast as RoastLabel]}`} />
-                            <span className="text-[11px] text-cream-300">{s.roast}</span>
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </Reveal>
-
-                {/* 三个坚持 */}
-                <Reveal delay={160}>
-                  <div className="mt-7">
-                    {[
-                      {
-                        icon: <LeafIcon className="h-4.5 w-4.5" />,
-                        title: "产地直采",
-                        desc: "与 9 个庄园长期合作，每批生豆可溯源到处理厂与采收日期。",
-                      },
-                      {
-                        icon: <FlameIcon className="h-4.5 w-4.5" />,
-                        title: "48 小时养豆",
-                        desc: "烘焙完成后静置排气两天，风味稳定了才打包发出。",
-                      },
-                      {
-                        icon: <TruckIcon className="h-4.5 w-4.5" />,
-                        title: "顺丰锁鲜",
-                        desc: "铝箔单向阀袋 + 冷链运输，开袋那一刻就是最佳赏味期。",
-                      },
-                    ].map((v, i) => (
-                      <div
-                        key={v.title}
-                        className="group flex gap-4 border-t border-cream-100/10 py-4 first:border-t-0"
-                      >
-                        <span className="font-mono text-[12px] font-semibold text-caramel-500">
-                          {String(i + 1).padStart(2, "0")}
-                        </span>
-                        <span className="mt-0.5 text-caramel-400 transition-transform duration-300 group-hover:-translate-y-0.5">
-                          {v.icon}
-                        </span>
-                        <div>
-                          <h3 className="text-[15px] font-bold text-cream-100">{v.title}</h3>
-                          <p className="mt-1 text-[13px] leading-6 text-cream-500">{v.desc}</p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </Reveal>
-              </div>
-            </div>
-          </section>
         </main>
 
         <Footer
-          onToast={(m) => pushToast(m, m.includes("成功") ? "success" : "info")}
           onCategory={(c) => {
             setCategory(c as Category);
             scrollTo("shop");

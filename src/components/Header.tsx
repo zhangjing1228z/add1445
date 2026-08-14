@@ -3,7 +3,6 @@ import { BasketIcon, BeanIcon } from "./icons";
 
 const NAV = [
   { label: "豆单", href: "#shop" },
-  { label: "烘焙所", href: "#roastery" },
   { label: "联系", href: "#footer" },
 ];
 

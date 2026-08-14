@@ -6,32 +6,25 @@ export default function Hero({
   onOpenDetail,
   onQuickAdd,
   onBrowse,
-  onRoastery,
 }: {
   featured: Product;
   onOpenDetail: (p: Product) => void;
   onQuickAdd: (p: Product) => void;
   onBrowse: () => void;
-  onRoastery: () => void;
 }) {
   return (
     <section id="top" className="relative overflow-hidden">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 pt-12 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:pb-24 lg:pt-16">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-14 pt-10 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:pb-20 lg:pt-14">
         {/* 左侧文案 */}
         <div className="lg:col-span-7">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span className="flex items-center gap-2 rounded-full border border-sage-400/30 bg-sage-500/10 px-3 py-1.5">
-              <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-sage-400" />
-              <span className="font-mono text-[11px] tracking-[0.12em] text-sage-300">
-                正在烘焙 · 第 47 炉 · 炉温 208°C
-              </span>
+          <span className="flex w-fit items-center gap-2 rounded-full border border-sage-400/30 bg-sage-500/10 px-3 py-1.5">
+            <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-sage-400" />
+            <span className="font-mono text-[11px] tracking-[0.12em] text-sage-300">
+              正在烘焙 · 第 47 炉 · 炉温 208°C
             </span>
-            <span className="font-mono text-[11px] tracking-[0.18em] text-cream-500">
-              EST. 2019 · 杭州转塘
-            </span>
-          </div>
+          </span>
 
-          <h1 className="mt-7 font-display text-[2.6rem] font-black leading-[1.12] text-cream-100 sm:text-6xl lg:text-[4.1rem]">
+          <h1 className="mt-6 font-display text-4xl font-black leading-[1.14] text-cream-100 sm:text-5xl lg:text-[3.6rem]">
             从产地到杯中，
             <br />
             只隔一炉
@@ -55,44 +48,18 @@ export default function Hero({
             。
           </h1>
 
-          <p className="mt-6 max-w-xl text-[15px] leading-7 text-cream-300/90">
-            每周三清晨开炉，六支当季产地风味在售。我们只做 SCA 86
-            分以上的精品批次，小批量直火烘焙，养豆 48 小时后带着烘焙曲线卡一起发出——你喝到的每一口，都离炉火不超过七天。
+          <p className="mt-5 max-w-xl text-[15px] leading-7 text-cream-300/90">
+            每周三清晨开炉，六支当季产地风味在售。SCA 86
+            分以上的精品批次，小批量直火烘焙，养豆 48 小时后发出——你喝到的每一口，都离炉火不超过七天。
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-4">
-            <button
-              onClick={onBrowse}
-              className="btn-press group flex items-center gap-2.5 rounded-lg bg-caramel-500 px-6 py-3.5 text-[15px] font-bold text-roast-950 shadow-[0_14px_40px_-12px_rgba(209,143,56,0.55)] hover:bg-caramel-400"
-            >
-              浏览本周豆单
-              <ArrowDownIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
-            </button>
-            <button
-              onClick={onRoastery}
-              className="btn-press flex items-center gap-2 rounded-lg border border-cream-100/20 px-6 py-3.5 text-[15px] text-cream-200 hover:border-caramel-500/50 hover:text-caramel-300"
-            >
-              走进烘焙所
-            </button>
-          </div>
-
-          <dl className="mt-12 grid max-w-md grid-cols-3 divide-x divide-cream-100/10 border-t border-cream-100/10 pt-6">
-            {[
-              { num: "48h", label: "养豆周期" },
-              { num: "86+", label: "SCA 杯测分" },
-              { num: "6 支", label: "在售豆单" },
-            ].map((s, i) => (
-              <div key={i} className={i === 0 ? "pr-5" : "px-5"}>
-                <dt className="sr-only">{s.label}</dt>
-                <dd className="font-display text-2xl font-bold text-cream-100 sm:text-3xl">
-                  {s.num}
-                </dd>
-                <dd className="mt-1 font-mono text-[10px] tracking-[0.2em] text-cream-500">
-                  {s.label}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <button
+            onClick={onBrowse}
+            className="btn-press group mt-8 flex items-center gap-2.5 rounded-lg bg-caramel-500 px-6 py-3.5 text-[15px] font-bold text-roast-950 shadow-[0_14px_40px_-12px_rgba(209,143,56,0.55)] hover:bg-caramel-400"
+          >
+            浏览本周豆单
+            <ArrowDownIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+          </button>
         </div>
 
         {/* 右侧本周主打 */}
